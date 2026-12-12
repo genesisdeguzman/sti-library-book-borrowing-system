@@ -37,7 +37,7 @@ public class LibraryController {
 
     @PostMapping("/books/add")
     public String addBook(@RequestParam String title, @RequestParam String author,
-                          @RequestParam(required = false) String isbn, @RequestParam int copies,
+                          @RequestParam String isbn, @RequestParam int copies,
                           RedirectAttributes redirect) {
         return runAction(redirect, () -> library.addBook(title, author, isbn, copies), "/books");
     }

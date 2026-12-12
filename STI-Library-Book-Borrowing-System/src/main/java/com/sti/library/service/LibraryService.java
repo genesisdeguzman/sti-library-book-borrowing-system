@@ -62,6 +62,7 @@ public class LibraryService {
     public void addBook(String title, String author, String isbn, int copies) {
         validateText(title, "Book title");
         validateText(author, "Author");
+        validateText(isbn, "ISBN / Book Code");
         if (copies < 1) throw new IllegalArgumentException("Copies must be at least 1.");
         books.add(new Book(bookIds.getAndIncrement(), title.trim(), author.trim(),
                 clean(isbn), copies, copies));
